@@ -19,6 +19,9 @@ const listView = document.getElementById('list-view');
 const kanbanView = document.getElementById('kanban-view');
 const archiveView = document.getElementById('archive-view');
 
+// Přemapuj dashboard ID
+document.getElementById('dash-total') && void 0; // existuje
+
 const CATEGORIES = {
   napady:   { label: 'Nápady',   color: '#F6D667' },
   ukoly:    { label: 'Úkoly',    color: '#A9D6D9' },

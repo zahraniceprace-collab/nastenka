@@ -11,34 +11,42 @@
 </head>
 <body>
 
-<div id="dashboard">
-  <span id="dash-total">📌 0</span>
-  <span id="dash-done">✓ 0</span>
-  <span id="dash-urgent">🔥 0</span>
-  <span id="dash-overdue">⚠ 0</span>
-</div>
-
+<!-- Řádek 1: brand + hlavní akce -->
 <div id="topbar">
   <div id="brand">nástěnka <span class="sub">úkoly &amp; nápady</span></div>
-  <div id="toolbar">
+
+  <div id="dash-inline">
+    <span id="dash-total">📌 0</span>
+    <span id="dash-done">✓ 0</span>
+    <span id="dash-urgent">🔥 0</span>
+    <span id="dash-overdue">⚠ 0</span>
+  </div>
+
+  <div id="toolbar-right">
+    <button class="tool-btn note" id="add-note">+ Lístek</button>
+    <button class="tool-btn list" id="add-list">+ Checklist</button>
+    <button class="tool-btn clear" id="export-btn">⬇</button>
+    <label class="tool-btn clear" id="import-label">⬆<input type="file" id="import-input" accept=".json" style="display:none"></label>
+    <button class="tool-btn clear" id="lock-btn">🔓</button>
+    <button class="tool-btn clear" id="dark-btn">🌙</button>
+    <button class="tool-btn clear" id="clear-all">✕ Vše</button>
+  </div>
+</div>
+
+<!-- Řádek 2: pohledy + filtry + search -->
+<div id="subbar">
+  <div id="view-group">
+    <button class="view-btn active" data-view="board">📌 Nástěnka</button>
+    <button class="view-btn" data-view="list">☰ Seznam</button>
+    <button class="view-btn" data-view="kanban">⬜ Kanban</button>
+    <button class="view-btn" data-view="archive">📦 Archiv</button>
+  </div>
+  <div id="filter-group">
     <input type="text" id="search-input" placeholder="🔍 Hledat…">
     <button class="filter-btn" data-filter="notes">Lístky</button>
     <button class="filter-btn" data-filter="lists">Checklisty</button>
     <button class="filter-btn" data-filter="urgent">🔥 Urgentní</button>
     <button class="filter-btn" data-filter="done">✓ Hotové</button>
-    <div class="toolbar-sep"></div>
-    <button class="view-btn active" data-view="board">📌 Nástěnka</button>
-    <button class="view-btn" data-view="list">☰ Seznam</button>
-    <button class="view-btn" data-view="kanban">⬜ Kanban</button>
-    <button class="view-btn" data-view="archive">📦 Archiv</button>
-    <div class="toolbar-sep"></div>
-    <button class="tool-btn note" id="add-note">+ Lístek</button>
-    <button class="tool-btn list" id="add-list">+ Checklist</button>
-    <button class="tool-btn clear" id="clear-all">Vyčistit</button>
-    <button class="tool-btn clear" id="export-btn">⬇ Export</button>
-    <label class="tool-btn clear" id="import-label">⬆ Import<input type="file" id="import-input" accept=".json" style="display:none"></label>
-    <button class="tool-btn clear" id="lock-btn">🔓 Zamknout</button>
-    <button class="tool-btn clear" id="dark-btn">🌙</button>
   </div>
 </div>
 
