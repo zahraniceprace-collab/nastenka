@@ -100,6 +100,7 @@ body.dark .zoom-btn, body.dark #save-indicator { background: #3A332D; color: #F0
   background: rgba(220,203,168,0.97);
   border-bottom: 1px solid rgba(46,36,24,0.1);
   z-index: 500;
+  overflow: hidden;
 }
 
 #brand {
@@ -113,15 +114,28 @@ body.dark .zoom-btn, body.dark #save-indicator { background: #3A332D; color: #F0
   letter-spacing: 0.06em; text-transform: uppercase;
 }
 
+#add-group {
+  display: flex; gap: 8px; align-items: center;
+}
+
 #dash-inline {
-  display: flex; gap: 10px;
+  display: flex; gap: 8px;
   font-family: 'Karla', sans-serif; font-size: 12px; font-weight: 700;
-  color: var(--ink-soft); flex-shrink: 0;
+  color: var(--ink-soft);
 }
 
 #toolbar-right {
-  display: flex; gap: 5px; align-items: center; flex-shrink: 0;
+  display: flex; gap: 6px; align-items: center; flex-shrink: 0;
 }
+
+.icon-btn {
+  border: none; border-radius: 7px; padding: 5px 8px;
+  font-size: 14px; cursor: pointer;
+  background: var(--paper); color: var(--ink-soft);
+  box-shadow: 0 1px 3px rgba(46,36,24,0.12);
+  transition: background 0.1s;
+}
+.icon-btn:hover { background: rgba(46,36,24,0.1); }
 
 /* ---------- Subbar (řádek 2) ---------- */
 #subbar {
