@@ -11,6 +11,13 @@
 </head>
 <body>
 
+<div id="dashboard">
+  <span id="dash-total">📌 0</span>
+  <span id="dash-done">✓ 0</span>
+  <span id="dash-urgent">🔥 0</span>
+  <span id="dash-overdue">⚠ 0</span>
+</div>
+
 <div id="topbar">
   <div id="brand">nástěnka <span class="sub">úkoly &amp; nápady</span></div>
   <div id="toolbar">
@@ -30,6 +37,8 @@
     <button class="tool-btn clear" id="clear-all">Vyčistit</button>
     <button class="tool-btn clear" id="export-btn">⬇ Export</button>
     <label class="tool-btn clear" id="import-label">⬆ Import<input type="file" id="import-input" accept=".json" style="display:none"></label>
+    <button class="tool-btn clear" id="lock-btn">🔓 Zamknout</button>
+    <button class="tool-btn clear" id="dark-btn">🌙</button>
   </div>
 </div>
 
@@ -45,6 +54,8 @@
 <div id="list-view" style="display:none"></div>
 <div id="kanban-view" style="display:none"></div>
 <div id="archive-view" style="display:none"></div>
+
+<div id="tag-cloud"></div>
 
 <div id="zoom-controls">
   <button class="zoom-btn" id="zoom-in">+</button>

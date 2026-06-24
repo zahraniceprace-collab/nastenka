@@ -26,6 +26,71 @@ body {
   background-size: 14px 14px;
 }
 
+/* ---------- Dashboard ---------- */
+#dashboard {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 14px; align-items: center;
+  height: 64px; z-index: 501; pointer-events: none;
+  font-family: 'Karla', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------- Tag cloud ---------- */
+#tag-cloud {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  z-index: 400; pointer-events: auto; max-width: 600px;
+}
+.tag-pill {
+  border: none; border-radius: 12px; padding: 3px 10px;
+  font-family: 'Karla', sans-serif; font-size: 12px; font-weight: 700;
+  background: rgba(46,36,24,0.12); color: var(--ink); cursor: pointer;
+  transition: background 0.12s;
+}
+.tag-pill.active, .tag-pill:hover { background: var(--ink); color: #fff; }
+
+/* ---------- Šablony ---------- */
+.template-menu {
+  position: fixed; top: 64px; right: 22px;
+  background: var(--paper); border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(46,36,24,0.22);
+  padding: 8px; z-index: 1000; min-width: 180px;
+}
+.template-item {
+  display: block; width: 100%; text-align: left;
+  border: none; background: transparent; padding: 8px 12px;
+  font-family: 'Karla', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--ink); cursor: pointer; border-radius: 7px;
+}
+.template-item:hover { background: rgba(46,36,24,0.08); }
+
+/* ---------- Mood badge ---------- */
+.mood-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  font-family: 'Karla', sans-serif;
+  padding: 2px 7px; border-radius: 4px; margin-top: 4px;
+  color: var(--ink); align-self: flex-start;
+}
+
+/* ---------- Dark mode ---------- */
+body.dark {
+  --board: #2A2420;
+  --board-dark: #1E1A17;
+  --paper: #3A332D;
+  --ink: #F0E8D8;
+  --ink-soft: #A89880;
+  --paper-shadow: rgba(0,0,0,0.5);
+}
+body.dark .tool-btn.clear,
+body.dark .filter-btn,
+body.dark .view-btn { background: #3A332D; color: #A89880; }
+body.dark .view-btn.active { background: #F0E8D8; color: #2A2420; }
+body.dark .filter-btn.active { background: #F0E8D8; color: #2A2420; }
+body.dark #search-input { background: #3A332D; color: #F0E8D8; }
+body.dark .meta-select, body.dark .meta-date { background: rgba(240,232,216,0.1); color: #F0E8D8; }
+body.dark .note { filter: brightness(0.85); }
+body.dark .zoom-btn, body.dark #save-indicator { background: #3A332D; color: #F0E8D8; }
+
 /* ---------- Top bar ---------- */
 #topbar {
   position: fixed; top: 0; left: 0; right: 0;
