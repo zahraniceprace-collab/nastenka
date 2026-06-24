@@ -604,6 +604,41 @@ viewBtns.forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
 
+// ---------- Export / Import ----------
+document.getElementById('export-btn').addEventListener('click', () => {
+  const data = { exported: new Date().toISOString(), notes: state.notes };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nastenka-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+});
+
+document.getElementById('import-input').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const notes = Array.isArray(data) ? data : data.notes;
+    if (!Array.isArray(notes)) throw new Error('Neplatný formát');
+    if (!confirm(`Importovat ${notes.length} lístků? Stávající lístky zůstanou.`)) return;
+    for (const note of notes) {
+      const exists = state.notes.find(n => n.id === note.id);
+      if (!exists) {
+        state.notes.push(note);
+        if (!note.archived) renderNote(note);
+      }
+      await upsertNote(note);
+    }
+    updateEmptyHint();
+    showSaved();
+  } catch (err) {
+    alert('Chyba při importu: ' + err.message);
+  }
+  e.target.value = '';
+});
+
 // ---------- Start ----------
 loadPanZoom(); applyTransform();
 await loadNotes();
