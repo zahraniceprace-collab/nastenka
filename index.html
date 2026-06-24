@@ -1,13 +1,42 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nastenka</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nástěnka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="topbar">
+  <div id="brand">nástěnka <span class="sub">úkoly &amp; nápady</span></div>
+  <div id="toolbar">
+    <button class="tool-btn note" id="add-note">+ Lístek</button>
+    <button class="tool-btn list" id="add-list">+ Checklist</button>
+    <button class="tool-btn clear" id="clear-all">Vyčistit vše</button>
+  </div>
+</div>
+
+<div id="board">
+  <div id="canvas">
+    <div id="empty-hint">
+      <div class="arrow">↖</div>
+      Zatím prázdná nástěnka.<br>Klikni na „+ Lístek" nebo „+ Checklist" a začni psát.
+    </div>
+  </div>
+</div>
+
+<div id="zoom-controls">
+  <button class="zoom-btn" id="zoom-in" title="Přiblížit">+</button>
+  <button class="zoom-btn" id="zoom-out" title="Oddálit">−</button>
+  <button class="zoom-btn" id="zoom-reset" title="Reset" style="font-size:12px;">1:1</button>
+</div>
+
+<div id="save-indicator">Uloženo</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
