@@ -19,9 +19,15 @@
     <button class="filter-btn" data-filter="lists">Checklisty</button>
     <button class="filter-btn" data-filter="urgent">🔥 Urgentní</button>
     <button class="filter-btn" data-filter="done">✓ Hotové</button>
+    <div class="toolbar-sep"></div>
+    <button class="view-btn active" data-view="board">📌 Nástěnka</button>
+    <button class="view-btn" data-view="list">☰ Seznam</button>
+    <button class="view-btn" data-view="kanban">⬜ Kanban</button>
+    <button class="view-btn" data-view="archive">📦 Archiv</button>
+    <div class="toolbar-sep"></div>
     <button class="tool-btn note" id="add-note">+ Lístek</button>
     <button class="tool-btn list" id="add-list">+ Checklist</button>
-    <button class="tool-btn clear" id="clear-all">Vyčistit vše</button>
+    <button class="tool-btn clear" id="clear-all">Vyčistit</button>
   </div>
 </div>
 
@@ -34,10 +40,14 @@
   </div>
 </div>
 
+<div id="list-view" style="display:none"></div>
+<div id="kanban-view" style="display:none"></div>
+<div id="archive-view" style="display:none"></div>
+
 <div id="zoom-controls">
-  <button class="zoom-btn" id="zoom-in" title="Přiblížit">+</button>
-  <button class="zoom-btn" id="zoom-out" title="Oddálit">−</button>
-  <button class="zoom-btn" id="zoom-reset" title="Reset" style="font-size:12px;">1:1</button>
+  <button class="zoom-btn" id="zoom-in">+</button>
+  <button class="zoom-btn" id="zoom-out">−</button>
+  <button class="zoom-btn" id="zoom-reset" style="font-size:12px;">1:1</button>
 </div>
 
 <div id="save-indicator">Uloženo</div>
